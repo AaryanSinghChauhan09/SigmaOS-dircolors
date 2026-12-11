@@ -189,7 +189,85 @@ pub fn build_ls_colors() -> String {
         .join(":")
 }
 
-/// Shell snippet to eval.
+/// Bourne shell snippet to eval.
 pub fn shell_output() -> String {
     format!("LS_COLORS='{}'\nexport LS_COLORS\n", build_ls_colors())
+}
+
+/// C shell snippet to eval.
+pub fn csh_output() -> String {
+    format!("setenv LS_COLORS '{}'\n", build_ls_colors())
+}
+
+/// `-p` output: the built-in database rendered as an editable
+/// dircolors configuration file (TERM/COLORTERM filters + KEY value
+/// lines), matching the format `dircolors FILE` accepts.
+pub fn print_database() -> String {
+    let mut out = String::from(
+        "# SigmaOS dircolors database.\n\
+         # Edit and load with: eval \"$(dircolors /path/to/this/file)\"\n\
+         # Lines starting with # are comments; TERM/COLORTERM lines are\n\
+         # terminal filters; other lines are KEY value pairs.\n\
+         \n\
+         # ===================================================================\n\
+         # Terminal filters\n\
+         # ===================================================================\n\
+         COLORTERM ?*\n\
+         TERM Eterm\n\
+         TERM ansi\n\
+         TERM *color*\n\
+         TERM con[0-9]*x[0-9]*\n\
+         TERM cons25\n\
+         TERM console\n\
+         TERM cygwin\n\
+         TERM dtterm\n\
+         TERM gnome\n\
+         TERM hurd\n\
+         TERM jfbterm\n\
+         TERM konsole\n\
+         TERM kterm\n\
+         TERM linux\n\
+         TERM linux-c\n\
+         TERM mlterm\n\
+         TERM putty\n\
+         TERM rxvt*\n\
+         TERM screen*\n\
+         TERM st*\n\
+         TERM tmux*\n\
+         TERM vt100\n\
+         TERM xterm*\n\
+         \n\
+         # ===================================================================\n\
+         # Below are the color definitions\n\
+         # ===================================================================\n",
+    );
+    for (k, v) in DEFAULT_COLORS {
+        out.push_str(&format!("{k} {v}\n"));
+    }
+    out
+}
+
+/// Parse a dircolors config file into KEY -> value pairs.
+/// Handles `KEY value` lines, `#` comments, and blank lines;
+/// TERM/COLORTERM filter lines are skipped (database subset applies
+/// unconditionally, matching a permissive terminal match).
+pub fn parse_database(text: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    for line in text.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut it = line.split_whitespace();
+        match (it.next(), it.next()) {
+            (Some(key), Some(val)) if key != "TERM" && key != "COLORTERM" => {
+                out.push((key.to_string(), val.to_string()));
+            }
+            (Some(key), None) if key != "TERM" && key != "COLORTERM" => {
+                out.push((key.to_string(), String::new()));
+            }
+            _ => {}
+        }
+    }
+    out
 }
