@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - dircolors(1)-compatible LS_COLORS database generator
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dircolors-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
