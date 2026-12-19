@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dircolors-maintenance
-description: Maintain SigmaOS-dircolors (system): dircolors(1)-compatible LS_COLORS database generator
+description: "Maintain SigmaOS-dircolors (system): dircolors(1)-compatible LS_COLORS database generator"
 ---
 
 # SigmaOS-dircolors Maintenance & Parity Skill
