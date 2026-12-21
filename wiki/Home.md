@@ -4,7 +4,7 @@ dircolors(1)-compatible LS_COLORS database generator
 
 ## Overview
 
-`SigmaOS-dircolors` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-dircolors` — dircolors(1)-compatible LS_COLORS database generator. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
