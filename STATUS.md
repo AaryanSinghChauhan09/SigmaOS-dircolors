@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dircolors
+- Provides:  `dircolors`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
