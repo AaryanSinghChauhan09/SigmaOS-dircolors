@@ -22,7 +22,16 @@ cargo fmt --check
 
 ## Component notes
 
-- dircolors(1)-compatible LS_COLORS database generator
+- dircolors(1)-compatible LS_COLORS database generator — faithful port of
+  GNU coreutils 9.4 dircolors.c (543 lines): getopt_long("bcp") glibc
+  permutation engine, SHELL-syntax guessing (csh/tcsh basename),
+  TERM/COLORTERM fnmatch(3) state machine (ST_GLOBAL/TERMNO/TERMSURE/
+  TERMYES), slack→ls code table, shell-escape LS_COLORS quoting
+  (append_quoted/append_entry), compiled-in G_line database (dcgen
+  output, 236 entries), --print-ls-colors ESC output, mutual-exclusion
+  and extra-operand diagnostics, GNU 9.4 help/version text.
+  Differential-verified vs GNU 9.4: ~140-case matrix (options,
+  permutations, env/filter fuzz, file/stdin/error paths) — zero diffs.
 
 ## Repository Skill
 

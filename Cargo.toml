@@ -19,6 +19,7 @@ name = "dircolors"
 path = "src/main.rs"
 
 [dependencies]
+libc = "0.2"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
